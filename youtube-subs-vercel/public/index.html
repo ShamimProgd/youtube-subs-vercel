@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>YouTube Subtitle Downloader</title>
+  <meta name="description" content="Direct web app to download YouTube subtitles in SRT, VTT, or TXT." />
+  <link rel="icon" href="data:,">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-900">
+  <div class="max-w-3xl mx-auto p-6">
+    <header class="mb-6">
+      <h1 class="text-3xl font-bold">YouTube Subtitle Downloader</h1>
+      <p class="text-sm text-gray-600 mt-2">Direct website: paste a YouTube URL or Video ID, select language & format, and download.</p>
+    </header>
+
+    <section class="bg-white rounded-2xl shadow p-5 space-y-4">
+      <div>
+        <label class="block text-sm font-medium mb-2">YouTube URL or Video ID</label>
+        <input id="url" type="text" placeholder="https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+               class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+      </div>
+
+      <div class="flex gap-3 items-end flex-wrap">
+        <div class="flex-1 min-w-[200px]">
+          <label class="block text-sm font-medium mb-2">Language</label>
+          <select id="lang" class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="en">English (en)</option>
+          </select>
+        </div>
+        <div class="flex-1 min-w-[200px]">
+          <label class="block text-sm font-medium mb-2">Format</label>
+          <select id="fmt" class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="srt">SRT (.srt)</option>
+            <option value="vtt">WebVTT (.vtt)</option>
+            <option value="txt">Plain text (.txt)</option>
+          </select>
+        </div>
+        <div class="flex gap-3">
+          <button id="checkLangs" class="rounded-xl bg-blue-600 text-white px-5 py-3 font-semibold hover:bg-blue-700">Check Languages</button>
+          <button id="download" class="rounded-xl bg-green-600 text-white px-5 py-3 font-semibold hover:bg-green-700">Download</button>
+        </div>
+      </div>
+
+      <div id="alert" class="hidden p-4 rounded-xl"></div>
+
+      <div>
+        <label class="block text-sm font-medium mb-2">Preview</label>
+        <textarea id="preview" rows="10" class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Transcript preview will appear here after language check or download."></textarea>
+      </div>
+    </section>
+
+    <footer class="text-center text-xs text-gray-500 mt-8">
+      <p>Serverless on Vercel • No API key required • Only works for videos with available subtitles</p>
+    </footer>
+  </div>
+
+  <script src="/assets/script.js"></script>
+</body>
+</html>
